@@ -64,3 +64,5 @@ As part of my [global](https://github.com/mirarablab/global) repostirory, I have
 #### Tricks/point:
 
 * Note that the number of branches that are incompatible is not a symmetric number. 
+* Internal node labels are problematic (if repeated). You may need to remove internal node labels (e.g., bootstrap support). Consider using `nw_topology -I` to do that. 
+* I think this code phylonet dislikes funky characters in taxon names; this includes quotation.
