@@ -2,6 +2,9 @@
 
 #### Link:
 - Link to tool: [github](https://github.com/TreeCmp)
+#### Installation:
+#### Input/Output:
+#### Tricks/point:
 
 ## compareTrees.* (for FN, FP, RF) 
 #### Link:
