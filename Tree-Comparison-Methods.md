@@ -26,11 +26,50 @@ Is a fast tool for computing
 #### Input/Output:
 #### Tricks/point:
 
-## quartet/triplet distances
-#### Link:
+## tqDist: computing quartet/triplet distances
+#### Link: [tqDist](https://users-cs.au.dk/cstorm/software/tqdist/)
 #### Installation:
+
+First, download the latest version of the tqDist (C++ source file).
+Next, unpack the source code and execute the following commands in a terminal (assuming you downloaded version 1.0.2):
+
+```
+    cd <path-to-file>
+    tar -xvf tqDist-1.0.2.tar.gz
+    cd tqDist-1.0.2/
+```
+
+Next, check if cmake is installed on your system: try typing `cmake` to see if it is installed.
+If not, install cmake either by pip:
+
+``` pip install cmake ```
+
+or download and install from the [cmake official page](https://cmake.org).
+
+After you are certain that cmake is installed. Continue building the tqDist software as follows:
+
+```
+    cmake .
+    make
+    make test
+    make install
+```
+Now you should have the following executables available: `triplet_dist`, `quartet_dist`, `pairs_triplet_dist`, `pairs_quartet_dist`, `all_pairs_triplet_dist`, `all_pairs_quartet_dist`. Try typing each of these names in the terminal to see the help message.
+
 #### Input/Output:
+
+The two basic scripts are `triplet_dist` and `quartet_dist`. The other 4 are just a wrapper to handle more than one pair of input trees.
+
+Usage: triplet_dist [-v] <filename1> <filename2>
+Usage: quartet_dist [-v] <filename1> <filename2>
+
+Where <filename1> and <filename2> point to two files each containing one tree in Newick format. In both trees all leaves should be labeled and the two trees should have the same set of leaf labels. The triplet/quartet distance between the two trees will be printed to stdout. To get more numbers, such as the resolved/unresolved matching triplets/quartets of the two trees, run the tool with -v. Read the help message for more details.
+
 #### Tricks/point:
+
+By default, the triplet score is the total matching triplets, both resolved and unresolved ones, in the two trees. The triplet distance is (n choose 3) substracting triplet score. Similar for quartet score.
+
+If you run with -v option, there will be a "normalized" triplet/quartet distance reported. However, note that this number is "normalized" by the total number of triplets/quartets (i.e. n choose 3 or n choose 4), NOT the number of resolved triplets. Therefore, if you want to only count the resolved triplets/quartets and want to normalize this number, you will need to compute the number of resolved triplets in tree1 (or tree2). To do that, run the tool to compare tree1 to itself (or tree2 to itself), then normalize the resolved matching triplet/quartet by this number. Note that this metric is assymmetric depending on whether you use tree1 or tree2 to normalize. To get the distance, substract this number from 1.
 
 ## Compatibility
 
