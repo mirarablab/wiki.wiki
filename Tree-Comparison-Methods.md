@@ -11,20 +11,52 @@ TreeCMP Can compute the following metrics:
 #### Input/Output:
 #### Tricks/point:
 
-## compareTrees.* (for FN, FP, RF) 
+## compareTrees.missingBranch (for FN, FP, RF) 
 
 Is a fast tool for computing 
 
 - FN
 - FP
 - Thus, RF
-- Number of branches in a tree
-- Comparing per-branch annotation and length for branches shared between two trees
 
-#### Link:
-#### Installation:
-#### Input/Output:
+#### Link: 
+
+[https://github.com/balabanmetin/compareTrees.git](https://github.com/balabanmetin/compareTrees.git)
+
+(Adapted from http://www.microbesonline.org/fasttree/treecmp.html)
+
+#### Installation: 
+Clone the repository and ready to run.
+
+`git clone https://github.com/balabanmetin/compareTrees.git`
+
+
+#### Input/Output: 
+The tool takes two Newick trees as input:
+
+`compareTrees.missingBranch reference.nwk inferred.nwk`
+
+which reports a single space-delimited row with the following fields.
+
+| number of bipartitions | number of false negative (FN) bipartitions | the proportion of false negative bipartitions |
+|------------------------|---------------------------------------|-----------------------------------------------|
+
+
+If reference and inferred trees do not have an identical set of leaves, run :
+
+`compareTrees.missingBranch reference.nwk inferred.nwk -simplify`
+
+which simplifies both trees to the intersection of leaves set before computing FN.
+
+When run with `-simplify` option, FN, and FP is equal. Therefore, in this case, FN is equal to RF/2.
+
 #### Tricks/point:
+
+if internal nodes have labels, the command above might fail. The simplest solution is:
+
+`compareTrees.missingBranch <(nw_topology -bI reference.nwk) <(nw_topology -bI inferred.nwk) -simplify`
+
+where `nw_topology` is a command in newick utilites.
 
 ## tqDist: computing quartet/triplet distances
 #### Link: [tqDist](https://users-cs.au.dk/cstorm/software/tqdist/)
