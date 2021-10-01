@@ -1,6 +1,8 @@
-# Comet
+# Expanse
 
-Refer to the [user guide](http://www.sdsc.edu/support/user_guides/comet.html). Note the difference between queues, including shared queues. Don't ever do analyses that require running time profiling on shared queues. 
+login.expanse.sdsc.edu
+
+Refer to the [user guide](https://www.sdsc.edu/support/user_guides/expanse.html). Note the difference between queues, including shared queues. Don't ever do analyses that require running time profiling on shared queues. 
 
 #### Misc commands
 * To start interactive jobs, use something like: 
@@ -15,6 +17,11 @@ qstat -n
 which shows you the node name (e.g., `comet-14-01`). Then simply ssh to that node. 
 
 # Ranch
+
+Good for long-term storage. 
+
+ranch.tacc.utexas.edu
+
 # CALAB
 
 ### Interactive jobs:
