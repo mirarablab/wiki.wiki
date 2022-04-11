@@ -26,7 +26,7 @@ ranch.tacc.utexas.edu
 
 ### Usage
 
-CALAB is our private cluster with one login node and 48 CPU-only compute nodes (as of 04-10-2022). Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 128 GB of RAM. The address is:
+CALAB is our private cluster with one login node (head node) and 48 CPU-only compute nodes (as of 04-10-2022). Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 128 GB of RAM. The address is:
 
 `ssh calab-fe.ucsd.edu`
 
@@ -34,7 +34,7 @@ For file storage, use `/mirarablab_data/<user_name>` directory. Although this di
 
 ### Launching Jobs:
 
-CALAB uses SLURM job scheduler. This is an example bash job script that requests 1 CPU and runs two commands sequentially, `printf` and `sleep`:
+Do not run your jobs on the head node. CALAB uses SLURM job scheduler. This is an example bash job script that requests 1 CPU and runs two commands sequentially, `printf` and `sleep`:
 
 ~~~bash
 #!/bin/bash
