@@ -24,10 +24,42 @@ ranch.tacc.utexas.edu
 
 # CALAB
 
+### Usage
+
+CALAB is our private cluster with one login node and 48 CPU-only compute nodes (as of 04-10-2022). Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 128 GB of RAM. The address is:
+
+`ssh calab-fe.ucsd.edu`
+
+For file storage, use `/mirarablab_data/<user_name>` directory. Although this directory is a great choice for mid- to long-term data storage, it is slow for IO intensive jobs. In compute nodes, you can use RAM (`/dev/shm`) as your scratch space. Beware that `/dev/shm` is not persistent.
+
+### Launching Jobs:
+
+CALAB uses SLURM job scheduler. This is an example bash job script that requests 1 CPU and runs two commands sequentially, `printf` and `sleep`:
+
+~~~bash
+#!/bin/bash
+#SBATCH --job-name="TEST"
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH -o calab-jobs_out_%j
+#SBATCH -e calab-jobs_err_%j
+#SBATCH -t 48:00:00
+#SBATCH -A miragrp
+
+printf "Hello World!\n"
+sleep 240
+~~~
+
+Save your script in a file (for example myscript.sh) and submit it as follows:
+
+`sbatch myscript.sh`
+
+You can monitor the status of your job using `squeue` command. For information about how to use SLURM job scheduler, please refer to online resources.
+
 ### Interactive jobs:
 
 ~~~bash
-srun --pty --nodes=1 --ntasks-per-node=4 -t 00:12:00 --wait=0 /bin/bash
+srun --pty --nodes=1 --ntasks-per-node=4 -t 00:12:00 -A miragrp --wait=0 /bin/bash
 ~~~
 
 
