@@ -26,11 +26,13 @@ ranch.tacc.utexas.edu
 
 ### Usage
 
-CALAB is our private cluster with one login node (head node) and 48 CPU-only compute nodes (as of 04-10-2022). Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 128 GB of RAM. The address is:
+CALAB is our private cluster with one login node (head node) and many CPU-only compute nodes (as of 04-10-2022). Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 128 GB of RAM. The address is:
 
 `ssh calab-fe.ucsd.edu`
 
-For file storage, use `/mirarablab_data/<user_name>` directory. Although this directory is a great choice for mid- to long-term data storage, it is slow for IO intensive jobs. In compute nodes, you can use RAM (`/dev/shm`) as your scratch space. Beware that `/dev/shm` is not persistent.
+For **file storage**, use `/mirarablab_data/<user_name>` directory. Although this directory is a great choice for mid- to long-term data storage, it is slow for IO-intensive jobs. In compute nodes, you can use RAM (`/dev/shm`) as your scratch space. Beware that `/dev/shm` is not persistent.
+
+Other options include using `/calab_data/mirarab/home/`, which may be faster but is not so great for long-term storage. 
 
 ### Launching Jobs:
 
