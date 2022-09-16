@@ -214,11 +214,13 @@ Regular Expressions: a regular expression is a sequence of characters that defin
 
 ## Pasta
 ## Sepp
+## UPP
 
 # Tree inference tools
 
 ## RAxML
 ## FastTree
+## IQ-Tree
 ## ASTRAL
 ## ASTRID
 ## NJsT
