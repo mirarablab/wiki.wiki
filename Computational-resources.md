@@ -30,9 +30,11 @@ CALAB is our private cluster with one login node (head node) and many CPU-only c
 
 `ssh calab-fe.ucsd.edu`
 
-For **file storage**, use `/mirarablab_data/<user_name>` directory. Although this directory is a great choice for mid- to long-term data storage, it is slow for IO-intensive jobs. In compute nodes, you can use RAM (`/dev/shm`) as your scratch space. Beware that `/dev/shm` is not persistent.
-
-Other options include using `/calab_data/mirarab/home/`, which may be faster but is not so great for long-term storage. 
+For **file storage**, 
+* use `/scratch00/`, `/scratch01/`, `/scratch03/` for most of your work. 
+* Do NOT use `/mirarablab_data/<user_name>` directory. It's very slow now. Although this directory used to be a great choice for mid- to long-term data storage, it is now slow for IO-intensive jobs. 
+* In compute nodes, you can use RAM (`/dev/shm`) as your scratch space. Beware that `/dev/shm` is not persistent.
+* Use your home directory at  `/calab_data/mirarab/home/` just for code; it is not so great for long-term storage or for datasets. 
 
 ### Launching Jobs:
 
