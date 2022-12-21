@@ -60,6 +60,22 @@ Save your script in a file (for example myscript.sh) and submit it as follows:
 
 You can monitor the status of your job using `squeue` command. For information about how to use SLURM job scheduler, please refer to online resources.
 
+To get the entire node for 24 hours, use something like:
+
+~~~bash
+#!/bin/bash
+#SBATCH --job-name="TEST"
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=12
+#SBATCH -o calab-jobs_out_%j
+#SBATCH -e calab-jobs_err_%j
+#SBATCH -t 24:00:00
+#SBATCH -A miragrp
+
+printf "Hello World!\n"
+sleep 240
+~~~
+
 ### Interactive jobs:
 
 ~~~bash
