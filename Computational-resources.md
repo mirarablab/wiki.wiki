@@ -26,7 +26,12 @@ ranch.tacc.utexas.edu
 
 ### Usage
 
-CALAB is our private cluster with one login node (head node) and many CPU-only compute nodes (as of 04-10-2022). Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 128 GB of RAM. The address is:
+CALAB is our private cluster with one login node (head node) and many CPU-only compute nodes (as of 04-10-2022). 
+
+* Each compute node has 16 cores (up to 14 can be demanded by the user and 2 reserved for OS) and 
+* 128 GB of RAM. 
+
+The address is:
 
 `ssh calab-fe.ucsd.edu`
 
@@ -66,7 +71,7 @@ To get the entire node for 24 hours, use something like:
 #!/bin/bash
 #SBATCH --job-name="TEST"
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=12
+#SBATCH --ntasks-per-node=14
 #SBATCH -o calab-jobs_out_%j
 #SBATCH -e calab-jobs_err_%j
 #SBATCH -t 24:00:00
