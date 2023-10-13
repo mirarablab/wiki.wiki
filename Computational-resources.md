@@ -7,7 +7,13 @@ Refer to the [user guide](https://www.sdsc.edu/support/user_guides/expanse.html)
 #### Misc commands
 * To start interactive jobs, use something like: 
 ~~~ bash
-srun --partition=debug --pty --nodes=1 --ntasks-per-node=2 -t 00:30:00 --wait=0 --export=ALL /bin/bash
+srun --partition=debug --pty --nodes=1 --ntasks-per-node=2 -t 00:30:00 --wait=0 -A uot138 --export=ALL /bin/bash
+~~~
+
+or for longer ones:
+
+~~~ bash
+srun --partition=shared --pty --nodes=1 --ntasks-per-node=2 -t 03:00:00 --wait=0 -A uot138 --export=ALL /bin/bash
 ~~~
 
 then, when the job starts, run
