@@ -1,5 +1,12 @@
-Please make sure all of our data is available here: https://sites.google.com/eng.ucsd.edu/datasets/home
+We maintain a list of various datasets used in our papers: 
 
-**Notes to self:**
+<http://eceweb.ucsd.edu/~smirarab/datasets.html>
 
-* 10k alignments: /mirarablab_data/esayyari/simphy-largeN/10k.species.tar
+As you write new papers, can you help me keep this page updated? Some points:
+* We want to avoid using Google Drive and things like that.
+* Have all of our data either on GitHub or on some DOI-backed repo. The best one is Dryad, but there are other ones (Harvard repository, FigShare, Illions data bank, etc). 
+* For Dryad, Siavash has a free account, so he will need to do submissions. You need to share with him the files and a *super* detailed README.md file that accounts for all the files. 
+
+As you get close to publishing your paper (especially a journal version), let's add it to the list. 
+
+The best is if you update this file: <https://github.com/smirarab/website/blob/master/datasets.md> You can do a pull request. 
