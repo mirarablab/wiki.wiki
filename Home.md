@@ -20,3 +20,4 @@
 * You should make sure the code is publically available, on GitHub, and is documented at a reasonable level (or more!)
     * Strongly suggest you use GitHub during the development of the software too. Don't worry about things like others getting access to your code before it's published. That's a non-issue. 
     * Strongly suggest you use GitHub for your data during the development of the project as well. 
+    * Strongly suggest we use versioning to keep track of software changes; Use [semantic versioning](https://semver.org/)
