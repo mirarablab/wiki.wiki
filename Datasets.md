@@ -9,4 +9,6 @@ As you write new papers, can you help me keep this page updated? Some points:
 
 As you get close to publishing your paper (especially a journal version), let's add it to the list. 
 
-The best is if you update this file: <https://github.com/smirarab/website/blob/master/datasets.md> You can do a pull request. 
+The **best way** is for you to update these files and send me a pull request. 
+* <https://github.com/smirarab/website/blob/master/datasets.md> 
+* <https://github.com/smirarab/website/blob/master/software.md>
