@@ -89,8 +89,19 @@ sleep 240
 
 ### Interactive jobs:
 
+To launch a shell on a compute node, run:
 ~~~bash
 srun --pty --nodes=1 --ntasks-per-node=4 -t 00:12:00 -A miragrp --wait=0 /bin/bash
+~~~
+
+If you need to `ssh` into a node that you have a running job on, you can run `ssh n000`, where `n000` is the node's name.
+To be able to directly login to a compute node, you can use [ProxyJump](https://www.redhat.com/sysadmin/ssh-proxy-bastion-proxyjump) (assuming that you have a running job/session on that node). In particular, you can run a Jupyter Notebook on a compute node using your browser by forwarding ports. First, run the below command on the login node of CALAB to launch a Jupyter Notebook on node `n000`:
+~~~bash
+srun --pty --nodes=1 -w n000 --cpus-per-task=14 --ntasks-per-node=1 -t 00:12:00 -A miragrp --wait=0 jupyter-lab --no-browser --port=2222 
+~~~
+Then locally, run the below `ssh` command to use your browser (`http://localhost:8888/`):
+~~~bash
+ssh asapci@n0000 -L 8888:localhost:2222 -J asapci@calab-fe.ucsd.edu    
 ~~~
 
 
