@@ -9,7 +9,7 @@ and this other [list](http://eceweb.ucsd.edu/~smirarab/2017/03/26/programming.ht
 * Klug, W. S., Cummings, M. R., Spencer, C. A., Palladino, M. A. (2015). [*Essentials of Genetics (9th Edition)*](https://www.amazon.com/Essentials-Genetics-9th-Standalone-book/dp/0134047796).
 
 ### Algorithm Books
-* Moshiri, N., Izhikevich, L. (2016). [*Data Structures*](https://stepik.org/course/Data-Structures-579)
+* Moshiri, N., Izhikevich, L. (2016). [*Data Structures*](https://cogniterra.org/course/330/promo)
     * This interactive textbook is available online for free
 
 ### Bioinformatics
